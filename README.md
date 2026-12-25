@@ -7,6 +7,14 @@ An independent, zero-dependency Python 3.12+ transactional reliability, concurre
 ![Pytest 34/34 Passing](https://img.shields.io/badge/Pytest-34%2F34%20Passing-brightgreen)
 ![Windows-tested | POSIX locking implementation](https://img.shields.io/badge/Platform-Windows--tested%20%7C%20POSIX%20locking%20implemented-lightgrey)
 
+
+## Demo Walkthrough
+
+[![IrysGuard Demo Walkthrough](https://img.youtube.com/vi/skz2jUlNRj4/hqdefault.jpg)](https://youtu.be/skz2jUlNRj4)
+
+**2:57 Technical Walkthrough:** [https://youtu.be/skz2jUlNRj4](https://youtu.be/skz2jUlNRj4) — Covers the failure modes, 8-step WAL-first transaction protocol, zero-LLM `ProvenanceVerifier`, 34/34 passing tests, reproducible Windows 11 NTFS benchmarks (including the `os.fsync()` latency trade-off), and known limitations.
+
+
 ---
 
 ## Problem Statement
