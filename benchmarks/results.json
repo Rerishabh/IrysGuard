@@ -1,0 +1,1073 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-25T16:03:47.820935+00:00",
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "os_name": "Windows",
+    "seed": 20261225,
+    "parameters": {
+      "latency_batch_sizes": [
+        50,
+        200
+      ],
+      "crash_trials": 50,
+      "crash_ops_per_trial": 8,
+      "concurrent_processes": 4,
+      "concurrent_increments_per_process": 25
+    },
+    "note": "Sample sizes are engineering benchmarks and are not claimed as statistically significant across all workloads."
+  },
+  "write_latency": {
+    "batch_50": {
+      "unguarded_baseline": {
+        "count": 50,
+        "total_ms": 930.638,
+        "ops_per_sec": 53.73,
+        "mean_ms": 18.6128,
+        "p50_ms": 19.1932,
+        "p95_ms": 21.7899,
+        "p99_ms": 23.4463
+      },
+      "irysguard_cp1": {
+        "count": 50,
+        "total_ms": 3891.16,
+        "ops_per_sec": 12.85,
+        "mean_ms": 77.8232,
+        "p50_ms": 78.3782,
+        "p95_ms": 87.9156,
+        "p99_ms": 90.1725
+      },
+      "irysguard_cp10": {
+        "count": 50,
+        "total_ms": 2853.506,
+        "ops_per_sec": 17.52,
+        "mean_ms": 57.0701,
+        "p50_ms": 56.8088,
+        "p95_ms": 73.7659,
+        "p99_ms": 80.4318
+      }
+    },
+    "batch_200": {
+      "unguarded_baseline": {
+        "count": 200,
+        "total_ms": 3004.757,
+        "ops_per_sec": 66.56,
+        "mean_ms": 15.0238,
+        "p50_ms": 17.9187,
+        "p95_ms": 21.8198,
+        "p99_ms": 22.9137
+      },
+      "irysguard_cp1": {
+        "count": 200,
+        "total_ms": 19900.692,
+        "ops_per_sec": 10.05,
+        "mean_ms": 99.5035,
+        "p50_ms": 99.9344,
+        "p95_ms": 125.1627,
+        "p99_ms": 127.5844
+      },
+      "irysguard_cp10": {
+        "count": 200,
+        "total_ms": 15233.118,
+        "ops_per_sec": 13.13,
+        "mean_ms": 76.1656,
+        "p50_ms": 76.1638,
+        "p95_ms": 102.7243,
+        "p99_ms": 115.0272
+      }
+    }
+  },
+  "crash_survival": {
+    "definitions": {
+      "committed_operation": "Operation durably recorded in journal (IrysGuard) or attempted as the active write (baseline) at crash_step.",
+      "recovered_operation": "Committed operation present in verified recovered state after restart.",
+      "lost_operation": "Committed operation missing from recovered state.",
+      "corrupted_state": "State file failing JSON parsing, schema validation, or hash-chain verification."
+    },
+    "irysguard": {
+      "trials": 50,
+      "recovery_success_count": 50,
+      "recovery_success_rate_pct": 100.0,
+      "total_committed_ops": 230,
+      "total_lost_ops": 0,
+      "corrupted_state_count": 0
+    },
+    "unguarded_baseline": {
+      "trials": 50,
+      "recovery_success_count": 0,
+      "recovery_success_rate_pct": 0.0,
+      "total_committed_ops": 230,
+      "total_lost_ops": 230,
+      "corrupted_state_count": 50
+    },
+    "irysguard_trials": [
+      {
+        "trial": 0,
+        "crash_step": 7,
+        "committed_ops": 7,
+        "recovered_ops": 7,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 1,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 2,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 2,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 3,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 3,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 4,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 5,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 3,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 6,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 2,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 7,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 6,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 8,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 9,
+        "crash_step": 1,
+        "committed_ops": 1,
+        "recovered_ops": 1,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 10,
+        "crash_step": 7,
+        "committed_ops": 7,
+        "recovered_ops": 7,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 11,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 8,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 12,
+        "crash_step": 7,
+        "committed_ops": 7,
+        "recovered_ops": 7,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 13,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 2,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 14,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 4,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 15,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 4,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 16,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 4,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 17,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 18,
+        "crash_step": 7,
+        "committed_ops": 7,
+        "recovered_ops": 7,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 19,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 6,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 20,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 8,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 21,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 4,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 22,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 8,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 23,
+        "crash_step": 1,
+        "committed_ops": 1,
+        "recovered_ops": 1,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 24,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 3,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 25,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 8,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 26,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 4,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 27,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 28,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 8,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 29,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 30,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 3,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 31,
+        "crash_step": 1,
+        "committed_ops": 1,
+        "recovered_ops": 1,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 32,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 8,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 33,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 2,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 34,
+        "crash_step": 1,
+        "committed_ops": 1,
+        "recovered_ops": 1,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 35,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 6,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 36,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 37,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 4,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 38,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 2,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 39,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 6,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 40,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 41,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 3,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 42,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 6,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 43,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 8,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 44,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 45,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 46,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 3,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 47,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 3,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 48,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 2,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      },
+      {
+        "trial": 49,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 5,
+        "lost_ops": 0,
+        "corrupted": false,
+        "recovered_ok": true
+      }
+    ],
+    "unguarded_baseline_trials": [
+      {
+        "trial": 0,
+        "crash_step": 7,
+        "committed_ops": 7,
+        "recovered_ops": 0,
+        "lost_ops": 7,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 1,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 0,
+        "lost_ops": 2,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 2,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 3,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 0,
+        "lost_ops": 3,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 4,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 5,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 0,
+        "lost_ops": 3,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 6,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 0,
+        "lost_ops": 2,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 7,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 0,
+        "lost_ops": 6,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 8,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 9,
+        "crash_step": 1,
+        "committed_ops": 1,
+        "recovered_ops": 0,
+        "lost_ops": 1,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 10,
+        "crash_step": 7,
+        "committed_ops": 7,
+        "recovered_ops": 0,
+        "lost_ops": 7,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 11,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 0,
+        "lost_ops": 8,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 12,
+        "crash_step": 7,
+        "committed_ops": 7,
+        "recovered_ops": 0,
+        "lost_ops": 7,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 13,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 0,
+        "lost_ops": 2,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 14,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 0,
+        "lost_ops": 4,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 15,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 0,
+        "lost_ops": 4,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 16,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 0,
+        "lost_ops": 4,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 17,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 18,
+        "crash_step": 7,
+        "committed_ops": 7,
+        "recovered_ops": 0,
+        "lost_ops": 7,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 19,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 0,
+        "lost_ops": 6,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 20,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 0,
+        "lost_ops": 8,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 21,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 0,
+        "lost_ops": 4,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 22,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 0,
+        "lost_ops": 8,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 23,
+        "crash_step": 1,
+        "committed_ops": 1,
+        "recovered_ops": 0,
+        "lost_ops": 1,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 24,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 0,
+        "lost_ops": 3,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 25,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 0,
+        "lost_ops": 8,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 26,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 0,
+        "lost_ops": 4,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 27,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 28,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 0,
+        "lost_ops": 8,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 29,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 30,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 0,
+        "lost_ops": 3,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 31,
+        "crash_step": 1,
+        "committed_ops": 1,
+        "recovered_ops": 0,
+        "lost_ops": 1,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 32,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 0,
+        "lost_ops": 8,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 33,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 0,
+        "lost_ops": 2,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 34,
+        "crash_step": 1,
+        "committed_ops": 1,
+        "recovered_ops": 0,
+        "lost_ops": 1,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 35,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 0,
+        "lost_ops": 6,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 36,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 37,
+        "crash_step": 4,
+        "committed_ops": 4,
+        "recovered_ops": 0,
+        "lost_ops": 4,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 38,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 0,
+        "lost_ops": 2,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 39,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 0,
+        "lost_ops": 6,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 40,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 41,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 0,
+        "lost_ops": 3,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 42,
+        "crash_step": 6,
+        "committed_ops": 6,
+        "recovered_ops": 0,
+        "lost_ops": 6,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 43,
+        "crash_step": 8,
+        "committed_ops": 8,
+        "recovered_ops": 0,
+        "lost_ops": 8,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 44,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 45,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 46,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 0,
+        "lost_ops": 3,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 47,
+        "crash_step": 3,
+        "committed_ops": 3,
+        "recovered_ops": 0,
+        "lost_ops": 3,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 48,
+        "crash_step": 2,
+        "committed_ops": 2,
+        "recovered_ops": 0,
+        "lost_ops": 2,
+        "corrupted": true,
+        "recovered_ok": false
+      },
+      {
+        "trial": 49,
+        "crash_step": 5,
+        "committed_ops": 5,
+        "recovered_ops": 0,
+        "lost_ops": 5,
+        "corrupted": true,
+        "recovered_ok": false
+      }
+    ]
+  },
+  "concurrent_lost_updates": {
+    "num_processes": 4,
+    "increments_per_process": 25,
+    "irysguard": {
+      "intended_updates": 100,
+      "final_counter": 100,
+      "journal_version": 100,
+      "lost_updates": 0,
+      "lost_update_pct": 0.0,
+      "wall_clock_s": 10.057,
+      "total_occ_retries": 25,
+      "workers": [
+        {
+          "worker_id": 0,
+          "committed": 25,
+          "conflicts": 7
+        },
+        {
+          "worker_id": 1,
+          "committed": 25,
+          "conflicts": 4
+        },
+        {
+          "worker_id": 2,
+          "committed": 25,
+          "conflicts": 9
+        },
+        {
+          "worker_id": 3,
+          "committed": 25,
+          "conflicts": 5
+        }
+      ]
+    },
+    "unguarded_baseline": {
+      "intended_updates": 100,
+      "final_counter": 36,
+      "corrupted": false,
+      "lost_updates": 64,
+      "lost_update_pct": 64.0,
+      "wall_clock_s": 0.908,
+      "workers": [
+        {
+          "worker_id": 0,
+          "completed": 25,
+          "errors": 0
+        },
+        {
+          "worker_id": 1,
+          "completed": 25,
+          "errors": 0
+        },
+        {
+          "worker_id": 2,
+          "completed": 23,
+          "errors": 2
+        },
+        {
+          "worker_id": 3,
+          "completed": 25,
+          "errors": 0
+        }
+      ]
+    }
+  }
+}
